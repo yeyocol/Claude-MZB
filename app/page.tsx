@@ -11,48 +11,81 @@ import AuraArchetypes from '@/components/AuraArchetypes';
 import ExpectedResults from '@/components/ExpectedResults';
 import ClosingManifesto from '@/components/ClosingManifesto';
 import CTASection from '@/components/CTASection';
+import Navigation from '@/components/Navigation';
+import BackToTop from '@/components/BackToTop';
+import PageTransition from '@/components/PageTransition';
 
 export default function Home() {
   return (
-    <main className="relative">
-      {/* Hero - Full Screen */}
-      <HeroSection />
+    <PageTransition>
+      <Navigation />
+      <BackToTop />
 
-      {/* Author Introduction */}
-      <AuthorSection />
+      <main className="relative">
+        {/* Hero - Full Screen */}
+        <div id="hero">
+          <HeroSection />
+        </div>
 
-      {/* 01 - Cultural Context */}
-      <CulturalContext />
+        {/* Author Introduction */}
+        <div id="author">
+          <AuthorSection />
+        </div>
 
-      {/* 02 - Business Problem */}
-      <BusinessProblem />
+        {/* 01 - Cultural Context */}
+        <div id="context">
+          <CulturalContext />
+        </div>
 
-      {/* 03 - Insight */}
-      <InsightSection />
+        {/* 02 - Business Problem */}
+        <div id="problem">
+          <BusinessProblem />
+        </div>
 
-      {/* 04 - Big Idea */}
-      <BigIdea />
+        {/* 03 - Insight */}
+        <div id="insight">
+          <InsightSection />
+        </div>
 
-      {/* 05 - AI Role */}
-      <AIRole />
+        {/* 04 - Big Idea */}
+        <div id="idea">
+          <BigIdea />
+        </div>
 
-      {/* 06 - Visual Territory */}
-      <VisualTerritory />
+        {/* 05 - AI Role */}
+        <div id="ai">
+          <AIRole />
+        </div>
 
-      {/* 07 - Social Activation */}
-      <SocialActivation />
+        {/* 06 - Visual Territory */}
+        <div id="visual">
+          <VisualTerritory />
+        </div>
 
-      {/* 08 - Aura Archetypes */}
-      <AuraArchetypes />
+        {/* 07 - Social Activation */}
+        <div id="social">
+          <SocialActivation />
+        </div>
 
-      {/* 09 - Expected Results */}
-      <ExpectedResults />
+        {/* 08 - Aura Archetypes */}
+        <div id="archetypes">
+          <AuraArchetypes />
+        </div>
 
-      {/* 10 - Closing Manifesto */}
-      <ClosingManifesto />
+        {/* 09 - Expected Results */}
+        <div id="results">
+          <ExpectedResults />
+        </div>
 
-      {/* 11 - CTA Section */}
-      <CTASection />
+        {/* 10 - Closing Manifesto */}
+        <div id="manifesto">
+          <ClosingManifesto />
+        </div>
+
+        {/* 11 - CTA Section */}
+        <div id="cta">
+          <CTASection />
+        </div>
 
       {/* Footer */}
       <footer className="border-t border-white/5 bg-deep-black">
@@ -105,5 +138,6 @@ export default function Home() {
         </div>
       </footer>
     </main>
+    </PageTransition>
   );
 }
