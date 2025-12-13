@@ -3,11 +3,11 @@
 import { motion } from 'framer-motion';
 
 const revealSteps = [
-  { number: "01", title: "Presencia neutra", description: "El usuario en su estado inicial" },
-  { number: "02", title: "Aparición de la G-Class", description: "El ícono entra en escena" },
-  { number: "03", title: "Transformación del entorno", description: "El espacio se reconfigura" },
-  { number: "04", title: "Revelación del aura", description: "Poder visual materializado" },
-  { number: "05", title: "Cierre con manifiesto", description: "Mensaje de identidad transformada" }
+  { id: "step-01", number: "01", title: "Presencia neutra", description: "El usuario en su estado inicial" },
+  { id: "step-02", number: "02", title: "Aparición de la G-Class", description: "El ícono entra en escena" },
+  { id: "step-03", number: "03", title: "Transformación del entorno", description: "El espacio se reconfigura" },
+  { id: "step-04", number: "04", title: "Revelación del aura", description: "Poder visual materializado" },
+  { id: "step-05", number: "05", title: "Cierre con manifiesto", description: "Mensaje de identidad transformada" }
 ];
 
 export default function SocialActivation() {
@@ -55,7 +55,7 @@ export default function SocialActivation() {
           <div className="grid md:grid-cols-5 gap-6">
             {revealSteps.map((step, index) => (
               <motion.div
-                key={index}
+                key={step.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -95,7 +95,7 @@ export default function SocialActivation() {
           >
             {[1, 2, 3, 4].map((i) => (
               <div
-                key={i}
+                key={`mockup-${i}`}
                 className="aspect-[9/16] bg-gradient-to-br from-gray-900 to-black border border-white/10 rounded-lg overflow-hidden group hover:border-chrome/30 transition-colors duration-500"
               >
                 <div className="h-full flex flex-col items-center justify-center p-6 text-center space-y-3">

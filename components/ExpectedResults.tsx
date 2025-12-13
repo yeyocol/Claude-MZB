@@ -4,18 +4,22 @@ import { motion } from 'framer-motion';
 
 const results = [
   {
+    id: "consideracion-aspiracional",
     title: "Aumento de consideración aspiracional",
     description: "La G-Class pasa de ser un producto a ser un deseo de transformación personal."
   },
   {
+    id: "conexion-emocional",
     title: "Conexión emocional profunda",
     description: "Los usuarios no solo ven la campaña, la sienten como reflejo de su propia identidad."
   },
   {
+    id: "valor-compartidos",
     title: "Alto valor de compartidos",
     description: "El contenido se convierte en auto-expresión, generando viralidad orgánica."
   },
   {
+    id: "reforzamiento-cultural",
     title: "Reforzamiento cultural del ícono",
     description: "La G-Class consolida su posición como símbolo cultural de poder y presencia."
   }
@@ -49,7 +53,7 @@ export default function ExpectedResults() {
           <div className="grid md:grid-cols-2 gap-12">
             {results.map((result, index) => (
               <motion.div
-                key={index}
+                key={result.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -85,13 +89,13 @@ export default function ExpectedResults() {
           >
             {/* Abstract Graph Lines */}
             <div className="absolute inset-0 flex items-end justify-around px-12 pb-12">
-              {[60, 75, 85, 95].map((height, i) => (
+              {[60, 75, 85, 95].map((height) => (
                 <motion.div
-                  key={i}
+                  key={`graph-${height}`}
                   initial={{ height: 0 }}
                   whileInView={{ height: `${height}%` }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.2, delay: 0.8 + i * 0.1, ease: "easeOut" }}
+                  transition={{ duration: 1.2, delay: 0.8 + (height / 20) * 0.1, ease: "easeOut" }}
                   className="w-1 bg-gradient-to-t from-chrome/40 to-chrome/10"
                 />
               ))}

@@ -23,15 +23,20 @@ export default function Navigation() {
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
+    // Cache section elements outside handleScroll to prevent memory leak
+    const sectionElements = navItems.map(item => ({
+      id: item.id,
+      element: document.getElementById(item.id)
+    }));
+
     const handleScroll = () => {
       // Show nav after scrolling past hero
       setIsVisible(window.scrollY > window.innerHeight * 0.5);
 
-      // Update active section
-      const sections = navItems.map(item => document.getElementById(item.id));
-      const currentSection = sections.find(section => {
-        if (!section) return false;
-        const rect = section.getBoundingClientRect();
+      // Update active section using cached elements
+      const currentSection = sectionElements.find(({ element }) => {
+        if (!element) return false;
+        const rect = element.getBoundingClientRect();
         return rect.top <= 100 && rect.bottom >= 100;
       });
 
@@ -79,6 +84,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between h-20">
             {/* Logo/Title */}
             <button
+              type="button"
               onClick={() => scrollToSection('hero')}
               className="text-chrome text-sm uppercase tracking-widest font-light hover:text-white transition-colors"
               aria-label="Scroll to top"
@@ -90,6 +96,7 @@ export default function Navigation() {
             <div className="hidden lg:flex items-center gap-1">
               {navItems.slice(1, -1).map((item) => (
                 <button
+                  type="button"
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`px-4 py-2 text-xs uppercase tracking-wider transition-all duration-300 ${
@@ -98,7 +105,7 @@ export default function Navigation() {
                       : 'text-white/50 hover:text-white/80 border-b border-transparent'
                   }`}
                   aria-label={`Navigate to ${item.label}`}
-                  aria-current={activeSection === item.id ? 'true' : 'false'}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
                 >
                   {item.label}
                 </button>
@@ -107,6 +114,7 @@ export default function Navigation() {
 
             {/* CTA Button */}
             <button
+              type="button"
               onClick={() => scrollToSection('cta')}
               className="px-6 py-2.5 border border-chrome/40 text-chrome text-xs uppercase tracking-widest hover:bg-chrome/10 transition-all duration-300"
               aria-label="Contact"
@@ -120,6 +128,7 @@ export default function Navigation() {
         <div className="lg:hidden flex justify-center gap-1.5 pb-3 px-6 overflow-x-auto">
           {navItems.map((item) => (
             <button
+              type="button"
               key={item.id}
               onClick={() => scrollToSection(item.id)}
               className={`flex-shrink-0 transition-all duration-300 ${

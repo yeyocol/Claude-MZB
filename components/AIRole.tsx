@@ -4,18 +4,22 @@ import { motion } from 'framer-motion';
 
 const aiFeatures = [
   {
+    id: "amplifica-presencia",
     title: "Amplifica la presencia del usuario",
     description: "La IA eleva la identidad personal a un nivel visual de alto impacto."
   },
   {
+    id: "convierte-identidad",
     title: "Convierte la identidad en imagen de poder",
     description: "Transforma características personales en expresiones visuales dominantes."
   },
   {
+    id: "eleva-usuario",
     title: "Eleva al usuario al nivel del ícono G-Class",
     description: "Fusiona la esencia del usuario con el estatus cultural del vehículo."
   },
   {
+    id: "traduce-emocion",
     title: "Traduce ego y emoción en escenas visuales",
     description: "Materializa sentimientos de poder en composiciones fotográficas únicas."
   }
@@ -64,7 +68,7 @@ export default function AIRole() {
           <div className="grid md:grid-cols-2 gap-8">
             {aiFeatures.map((feature, index) => (
               <motion.div
-                key={index}
+                key={feature.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

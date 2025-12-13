@@ -73,7 +73,7 @@ export default function AuraArchetypes() {
           <div className="space-y-8">
             {archetypes.map((archetype, index) => (
               <motion.div
-                key={index}
+                key={archetype.name}
                 initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}

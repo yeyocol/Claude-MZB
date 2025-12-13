@@ -94,31 +94,11 @@ body {
   margin-bottom: clamp(6rem, 15vh, 12rem);
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 1.2s ease-out;
-}
-
-/* Text reveal */
-.text-reveal {
-  overflow: hidden;
-}
-
-.text-reveal span {
-  display: inline-block;
-  animation: slideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* Note: Animation utilities are defined in tailwind.config.ts
+   - animate-fade-in (fadeIn keyframe)
+   - animate-slide-up (slideUp keyframe)
+   - animate-float (float keyframe)
+*/
 
 /* Focus visible for accessibility */
 *:focus-visible {
@@ -168,41 +148,6 @@ img.loaded {
   opacity: 1;
 }
 
-/* Smooth gradient animations */
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.gradient-animate {
-  background-size: 200% 200%;
-  animation: gradientShift 8s ease infinite;
-}
-
-/* Loading skeleton */
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.03) 25%,
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(255, 255, 255, 0.03) 75%
-  );
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite;
-}
 
 /* Touch device optimizations */
 @media (hover: none) and (pointer: coarse) {

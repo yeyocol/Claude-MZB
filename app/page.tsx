@@ -120,7 +120,7 @@ export default function Home() {
               </h4>
               <div className="text-white/50 text-sm space-y-2">
                 <p>Creative & AI Strategist</p>
-                <a href="#" className="block hover:text-chrome transition-colors">
+                <a href="mailto:contacto@ejemplo.com" className="block hover:text-chrome transition-colors">
                   contacto@ejemplo.com
                 </a>
               </div>

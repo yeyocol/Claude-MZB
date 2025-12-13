@@ -4,16 +4,18 @@ import { motion } from 'framer-motion';
 
 const ctas = [
   {
+    id: "servicios",
     label: "Servicios",
     title: "¿Quieres construir campañas donde la creatividad, la estrategia y la IA se unan?",
     buttonText: "Consultar servicios",
-    buttonLink: "#servicios"
+    buttonLink: "mailto:contacto@ejemplo.com?subject=Consulta%20de%20Servicios"
   },
   {
+    id: "cursos",
     label: "Educación",
     title: "Aprende a crear casos, campañas y universos visuales como este.",
     buttonText: "Ver cursos y formación",
-    buttonLink: "#cursos"
+    buttonLink: "mailto:contacto@ejemplo.com?subject=Información%20sobre%20Cursos"
   }
 ];
 
@@ -46,7 +48,7 @@ export default function CTASection() {
           <div className="grid md:grid-cols-2 gap-8">
             {ctas.map((cta, index) => (
               <motion.div
-                key={index}
+                key={cta.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -89,7 +91,7 @@ export default function CTASection() {
               ¿Tienes un proyecto en mente?
             </p>
             <a
-              href="#contacto"
+              href="mailto:contacto@ejemplo.com?subject=Tengo%20un%20Proyecto"
               className="inline-flex items-center gap-2 text-chrome/70 hover:text-chrome transition-colors duration-300 text-sm uppercase tracking-widest"
             >
               Hablemos

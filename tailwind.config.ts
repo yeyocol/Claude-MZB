@@ -12,10 +12,6 @@ const config: Config = {
         'deep-black': '#0a0a0a',
         'chrome': '#c0c0c0',
       },
-      fontFamily: {
-        sans: ['var(--font-sans)'],
-        editorial: ['var(--font-editorial)'],
-      },
       animation: {
         'fade-in': 'fadeIn 1.5s ease-in-out',
         'slide-up': 'slideUp 1.2s ease-out',

@@ -24,16 +24,20 @@ export default function BackToTop() {
     });
   };
 
+  if (!isVisible) {
+    return null;
+  }
+
   return (
     <motion.button
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{
-        opacity: isVisible ? 1 : 0,
-        scale: isVisible ? 1 : 0.8,
-        pointerEvents: isVisible ? 'auto' : 'none'
+        opacity: 1,
+        scale: 1
       }}
       transition={{ duration: 0.3 }}
       onClick={scrollToTop}
+      type="button"
       className="fixed bottom-8 right-8 z-40 group"
       aria-label="Back to top"
     >

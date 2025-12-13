@@ -90,8 +90,8 @@ export default function VisualTerritory() {
             transition={{ duration: 1, delay: 0.6 }}
             className="grid md:grid-cols-5 gap-8 pt-12 border-t border-white/5"
           >
-            {["Negro profundo", "Cromo", "Sombras duras", "Encuadres low-angle", "Street luxury"].map((attr, index) => (
-              <div key={index} className="text-center space-y-2">
+            {["Negro profundo", "Cromo", "Sombras duras", "Encuadres low-angle", "Street luxury"].map((attr) => (
+              <div key={attr} className="text-center space-y-2">
                 <div className="w-12 h-12 mx-auto border border-chrome/20 flex items-center justify-center">
                   <div className="w-2 h-2 bg-chrome/40 rotate-45" />
                 </div>
